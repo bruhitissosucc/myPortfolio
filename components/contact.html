@@ -1,0 +1,130 @@
+<section class="section section--muted" id="contact">
+  <div class="container">
+    <div class="section__header reveal">
+      <span class="section__eyebrow">Kết nối công việc</span>
+      <h2 class="section__title">Liên hệ với tôi</h2>
+      <p class="section__desc">
+        Sẵn sàng trao đổi về cơ hội thực tập / làm việc ở vị trí System &amp;
+        Network Admin hoặc SOC Analyst.
+      </p>
+    </div>
+
+    <div class="contact-grid">
+      <aside class="contact-info reveal">
+        <h3 class="contact-info__title">Thông tin trực tiếp</h3>
+        <p class="contact-info__text">
+          Phạm Thanh Nhân — MSSV: 23DH112416, Chuyên ngành An ninh mạng
+          (HUFLIT). Bạn có thể liên hệ trực tiếp qua các kênh bên dưới.
+        </p>
+
+        <!-- THAY EMAIL, GITHUB, LINKEDIN CỦA BẠN TẠI ĐÂY -->
+        <ul class="contact-info__list">
+          <li class="contact-info__item">
+            <span class="contact-info__label">Email</span>
+            <div class="contact-info__value-row">
+              <a href="mailto:email@example.com" id="contact-email-link">
+                [điền-email-của-bạn]
+              </a>
+              <button
+                type="button"
+                class="copy-btn"
+                id="copy-email-btn"
+                data-copy="email@example.com"
+                aria-label="Sao chép địa chỉ email"
+              >
+                Sao chép
+              </button>
+            </div>
+          </li>
+
+          <li class="contact-info__item">
+            <span class="contact-info__label">GitHub</span>
+            <a
+              href="https://github.com/bruhitissosucc"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              github.com/bruhitissosucc
+            </a>
+          </li>
+
+          <li class="contact-info__item">
+            <span class="contact-info__label">LinkedIn</span>
+            <a
+              href="https://linkedin.com/in/your-linkedin"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              [điền-link-linkedin]
+            </a>
+          </li>
+        </ul>
+      </aside>
+
+      <form
+        class="contact-form reveal"
+        id="contact-form"
+        novalidate
+        aria-label="Biểu mẫu liên hệ"
+      >
+        <div class="form-group">
+          <label for="name" class="form-label">
+            Họ và tên <span class="required">*</span>
+          </label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            class="form-input"
+            placeholder="Nhập họ và tên của bạn"
+            autocomplete="name"
+            required
+          />
+          <p class="form-error" id="name-error" role="alert"></p>
+        </div>
+
+        <div class="form-group">
+          <label for="email" class="form-label">
+            Email <span class="required">*</span>
+          </label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            class="form-input"
+            placeholder="email@example.com"
+            autocomplete="email"
+            required
+          />
+          <p class="form-error" id="email-error" role="alert"></p>
+        </div>
+
+        <div class="form-group">
+          <label for="message" class="form-label">
+            Nội dung tin nhắn <span class="required">*</span>
+          </label>
+          <textarea
+            id="message"
+            name="message"
+            rows="5"
+            class="form-input form-textarea"
+            placeholder="Chia sẻ ngắn gọn về vị trí tuyển dụng, dự án hoặc nội dung cần trao đổi..."
+            required
+          ></textarea>
+          <p class="form-error" id="message-error" role="alert"></p>
+        </div>
+
+        <button type="submit" class="btn btn--primary btn--full">
+          Gửi tin nhắn
+        </button>
+
+        <div
+          class="form-status"
+          id="form-status"
+          role="status"
+          aria-live="polite"
+        ></div>
+      </form>
+    </div>
+  </div>
+</section>

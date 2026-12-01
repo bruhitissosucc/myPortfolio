@@ -1,0 +1,59 @@
+<section class="section" id="projects">
+  <div class="container">
+    <div class="section__header reveal">
+      <span class="section__eyebrow">Báo cáo thực nghiệm tại HUFLIT</span>
+      <h2 class="section__title">Đồ án &amp; Dự án tiêu biểu</h2>
+      <p class="section__desc">
+        Danh sách toàn bộ 7 đồ án thực tế được tổng hợp từ thư mục báo cáo.
+        Chọn danh mục để lọc hoặc nhấn <strong>Xem chi tiết</strong> để xem
+        quy trình thực nghiệm và mở báo cáo PDF gốc.
+      </p>
+    </div>
+
+    <div
+      class="filter-bar reveal"
+      id="project-filters"
+      role="tablist"
+      aria-label="Lọc đồ án theo lĩnh vực"
+    >
+      <button
+        type="button"
+        class="filter-btn is-active"
+        data-filter="all"
+        role="tab"
+        aria-selected="true"
+      >
+        Tất cả <span class="filter-count" data-count="all">7</span>
+      </button>
+      <button
+        type="button"
+        class="filter-btn"
+        data-filter="security"
+        role="tab"
+        aria-selected="false"
+      >
+        An ninh mạng <span class="filter-count" data-count="security">3</span>
+      </button>
+      <button
+        type="button"
+        class="filter-btn"
+        data-filter="network"
+        role="tab"
+        aria-selected="false"
+      >
+        Mạng &amp; Hệ thống <span class="filter-count" data-count="network">3</span>
+      </button>
+      <button
+        type="button"
+        class="filter-btn"
+        data-filter="cloud"
+        role="tab"
+        aria-selected="false"
+      >
+        Cloud <span class="filter-count" data-count="cloud">1</span>
+      </button>
+    </div>
+
+    <div class="projects-grid" id="projects-grid"></div>
+  </div>
+</section>

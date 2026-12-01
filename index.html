@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Portfolio cá nhân của Phạm Thanh Nhân (MSSV: 23DH112416) — Chuyên ngành An ninh mạng HUFLIT, định hướng System/Network Admin & SOC Analyst."
+  />
+  <title>Phạm Thanh Nhân | System/Network Admin &amp; SOC Analyst</title>
+
+  <!-- Áp dụng theme Sáng/Tối trước khi render để tránh chớp màn hình -->
+  <script>
+    (function () {
+      const savedTheme = localStorage.getItem("portfolio-theme");
+      const prefersDark =
+        window.matchMedia &&
+        window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const theme = savedTheme || (prefersDark ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+
+  <!-- Font chữ hiện đại (tự động dùng font hệ thống nếu offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <noscript>
+    <div class="app-notice">
+      Vui lòng bật JavaScript trên trình duyệt để hiển thị các thành phần của
+      trang Portfolio.
+    </div>
+  </noscript>
+
+  <div id="app-error" class="app-notice" hidden></div>
+
+  <!-- Thanh điều hướng -->
+  <div data-component="components/navbar.html"></div>
+
+  <main>
+    <!-- Hero & Giới thiệu -->
+    <div data-component="components/hero.html"></div>
+
+    <!-- Kỹ năng -->
+    <div data-component="components/skills.html"></div>
+
+    <!-- Đồ án & Dự án -->
+    <div data-component="components/projects.html"></div>
+
+    <!-- Liên hệ -->
+    <div data-component="components/contact.html"></div>
+  </main>
+
+  <!-- Footer -->
+  <div data-component="components/footer.html"></div>
+
+  <!-- Popup / Modal chi tiết đồ án -->
+  <div data-component="components/project-modal.html"></div>
+
+  <script>
+    if (window.location.protocol === "file:") {
+      const errorBox = document.getElementById("app-error");
+      if (errorBox) {
+        errorBox.hidden = false;
+        errorBox.innerHTML =
+          "<strong>Lưu ý:</strong> Dự án đang sử dụng ES Modules và các thành phần HTML tách rời (<code>components/</code>). Vui lòng chạy qua máy chủ web cục bộ (ví dụ <code>python -m http.server 8080</code> hoặc VS Code Live Server) thay vì mở trực tiếp bằng <code>file://</code>.";
+      }
+    }
+  </script>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>

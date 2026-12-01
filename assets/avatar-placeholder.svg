@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="400" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E2E8F0"/>
+      <stop offset="100%" stop-color="#CBD5E1"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="120" y1="80" x2="280" y2="340" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" rx="32" fill="url(#bgGrad)"/>
+  <circle cx="320" cy="88" r="56" fill="#3B82F6" fill-opacity="0.12"/>
+  <circle cx="80" cy="312" r="72" fill="#0F172A" fill-opacity="0.06"/>
+  <g opacity="0.25" stroke="#64748B" stroke-width="1">
+    <path d="M40 80H360M40 160H360M40 240H360M40 320H360"/>
+    <path d="M80 40V360M160 40V360M240 40V360M320 40V360"/>
+  </g>
+  <circle cx="200" cy="154" r="56" fill="url(#accentGrad)"/>
+  <path d="M96 346C96 284.144 142.562 234 200 234C257.438 234 304 284.144 304 346V400H96V346Z" fill="url(#accentGrad)"/>
+  <circle cx="200" cy="154" r="72" stroke="#3B82F6" stroke-width="1.5" stroke-dasharray="6 6" opacity="0.5"/>
+</svg>

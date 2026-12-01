@@ -1,0 +1,79 @@
+# ==========================================
+# PRIVATE AI AGENT CONFIGURATION
+# ==========================================
+
+/.agents/
+/AGENTS.md
+
+# ==========================================
+# INTERNAL PROJECT DOCUMENTATION
+# ==========================================
+
+/docs/PORTFOLIO_REQUIREMENTS.md
+
+# ==========================================
+# PRIVATE ACADEMIC DOCUMENTS
+# ==========================================
+
+/reports/
+/assets/Exported/
+/assets/cv-example.pdf
+
+# ==========================================
+# INTERNAL DEVELOPMENT TOOLS
+# ==========================================
+
+/scripts/validate_skill_pack.py
+
+# ==========================================
+# ENVIRONMENT AND SECRETS
+# ==========================================
+
+.env
+.env.*
+!.env.example
+
+*.pem
+*.key
+*.p12
+*.pfx
+
+# ==========================================
+# DEPENDENCIES AND BUILD
+# ==========================================
+
+node_modules/
+dist/
+build/
+coverage/
+.cache/
+
+# ==========================================
+# TEMPORARY FILES AND LOGS
+# ==========================================
+
+*.log
+*.tmp
+*.bak
+*.old
+
+# ==========================================
+# OS AND IDE
+# ==========================================
+
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.history/
+*.swp
+*.swo
+
+# ==========================================
+# PYTHON
+# ==========================================
+
+__pycache__/
+*.py[cod]
+.venv/
+venv/
