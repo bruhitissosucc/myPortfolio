@@ -57,36 +57,25 @@
   gap: 1.05rem;
 }
 
-.skill-item__meta {
+.skill-matrix {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  border-top: 1px solid var(--border);
+}
+
+.skill-matrix li {
   display: flex;
   justify-content: space-between;
   gap: 1rem;
-  margin-bottom: 0.45rem;
+  padding: 0.78rem 0;
+  border-bottom: 1px solid var(--border);
   font-size: 0.9125rem;
-  font-weight: 500;
 }
 
-.skill-item__value {
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
+.skill-matrix li span:last-child {
   color: var(--text-muted);
-}
-
-.progress {
-  height: 7px;
-  border-radius: 999px;
-  background-color: var(--surface-hover);
-  overflow: hidden;
-}
-
-.progress__bar {
-  height: 100%;
-  width: 0;
-  border-radius: inherit;
-  background-color: var(--accent);
-  transition: width 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.skill-card.is-visible .progress__bar {
-  width: var(--progress);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  white-space: nowrap;
 }

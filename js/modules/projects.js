@@ -8,11 +8,12 @@ export function initProjectFilters() {
   const filterBar = document.getElementById("project-filters");
   if (!filterBar) return;
 
+  const publicProjects = PROJECTS.filter((project) => project.isPublic);
   const counts = {
-    all: PROJECTS.length,
-    security: PROJECTS.filter((p) => p.categoryKey === "security").length,
-    network: PROJECTS.filter((p) => p.categoryKey === "network").length,
-    cloud: PROJECTS.filter((p) => p.categoryKey === "cloud").length
+    all: publicProjects.length,
+    security: publicProjects.filter((p) => p.categoryKey === "security").length,
+    network: publicProjects.filter((p) => p.categoryKey === "network").length,
+    cloud: publicProjects.filter((p) => p.categoryKey === "cloud").length
   };
 
   Object.entries(counts).forEach(([key, total]) => {
@@ -36,77 +37,66 @@ export function initProjectFilters() {
 }
 
 /**
- * Render danh sách thẻ đồ án vào lưới #projects-grid theo danh mục đang chọn.
+ * Tạo một thẻ dự án dùng chung cho phần Featured và Project Archive.
  */
-export function renderProjects(filterKey = "all") {
-  const grid = document.getElementById("projects-grid");
-  if (!grid) return;
+function createProjectCard(project) {
+  const card = document.createElement("article");
+  card.className = "project-card reveal";
 
-  const filtered =
-    filterKey === "all"
-      ? PROJECTS
-      : PROJECTS.filter((project) => project.categoryKey === filterKey);
+  const media = document.createElement("div");
+  media.className = "project-card__media";
+  const img = document.createElement("img");
+  img.src = project.image;
+  img.alt = `Sơ đồ minh họa cho dự án ${project.title}`;
+  img.loading = "lazy";
+  media.appendChild(img);
 
-  grid.replaceChildren();
-  const fragment = document.createDocumentFragment();
+  const body = document.createElement("div");
+  body.className = "project-card__body";
 
-  filtered.forEach((project) => {
-    const card = document.createElement("article");
-    card.className = "project-card reveal";
+  const topRow = document.createElement("div");
+  topRow.className = "project-card__top";
 
-    const media = document.createElement("div");
-    media.className = "project-card__media";
-    const img = document.createElement("img");
-    img.src = project.image;
-    img.alt = `Ảnh minh họa đồ án ${project.title}`;
-    img.loading = "lazy";
-    media.appendChild(img);
+  const category = document.createElement("span");
+  category.className = "project-card__category";
+  category.textContent = project.categoryLabel;
 
-    const body = document.createElement("div");
-    body.className = "project-card__body";
+  const period = document.createElement("span");
+  period.className = "project-card__period";
+  period.textContent = project.period;
 
-    const topRow = document.createElement("div");
-    topRow.className = "project-card__top";
+  topRow.append(category, period);
 
-    const category = document.createElement("span");
-    category.className = "project-card__category";
-    category.textContent = project.categoryLabel;
+  const title = document.createElement("h3");
+  title.className = "project-card__title";
+  title.textContent = project.title;
 
-    const period = document.createElement("span");
-    period.className = "project-card__period";
-    period.textContent = project.period;
+  const desc = document.createElement("p");
+  desc.className = "project-card__desc";
+  desc.textContent = project.shortDesc;
 
-    topRow.append(category, period);
+  const tagList = document.createElement("div");
+  tagList.className = "tag-list";
+  project.tags.slice(0, 4).forEach((tagName) => {
+    const tag = document.createElement("span");
+    tag.className = "tag";
+    tag.textContent = tagName;
+    tagList.appendChild(tag);
+  });
 
-    const title = document.createElement("h3");
-    title.className = "project-card__title";
-    title.textContent = project.title;
+  const actions = document.createElement("div");
+  actions.className = "project-card__actions";
 
-    const desc = document.createElement("p");
-    desc.className = "project-card__desc";
-    desc.textContent = project.shortDesc;
+  const detailBtn = document.createElement("button");
+  detailBtn.type = "button";
+  detailBtn.className = "btn btn--primary btn--sm";
+  detailBtn.dataset.projectId = project.id;
+  detailBtn.textContent = "Xem tổng quan";
 
-    const tagList = document.createElement("div");
-    tagList.className = "tag-list";
-    project.tags.forEach((tagName) => {
-      const tag = document.createElement("span");
-      tag.className = "tag";
-      tag.textContent = tagName;
-      tagList.appendChild(tag);
-    });
+  const linksWrap = document.createElement("div");
+  linksWrap.className = "project-card__links";
 
-    const actions = document.createElement("div");
-    actions.className = "project-card__actions";
-
-    const detailBtn = document.createElement("button");
-    detailBtn.type = "button";
-    detailBtn.className = "btn btn--primary btn--sm";
-    detailBtn.dataset.projectId = project.id;
-    detailBtn.textContent = "Xem chi tiết";
-
-    const linksWrap = document.createElement("div");
-    linksWrap.className = "project-card__links";
-
+  if (project.pdfFile) {
     const pdfLink = document.createElement("a");
     pdfLink.href = getPdfUrl(project.pdfFile);
     pdfLink.target = "_blank";
@@ -114,23 +104,55 @@ export function renderProjects(filterKey = "all") {
     pdfLink.className = "project-link";
     pdfLink.textContent = "Báo cáo PDF ↗";
     linksWrap.appendChild(pdfLink);
+  }
 
-    if (project.github) {
-      const githubLink = document.createElement("a");
-      githubLink.href = project.github;
-      githubLink.target = "_blank";
-      githubLink.rel = "noopener noreferrer";
-      githubLink.className = "project-link";
-      githubLink.textContent = "GitHub";
-      linksWrap.appendChild(githubLink);
-    }
+  if (project.github) {
+    const githubLink = document.createElement("a");
+    githubLink.href = project.github;
+    githubLink.target = "_blank";
+    githubLink.rel = "noopener noreferrer";
+    githubLink.className = "project-link";
+    githubLink.textContent = "GitHub";
+    linksWrap.appendChild(githubLink);
+  }
 
-    actions.append(detailBtn, linksWrap);
-    body.append(topRow, title, desc, tagList, actions);
-    card.append(media, body);
-    fragment.appendChild(card);
-  });
+  actions.append(detailBtn, linksWrap);
+  body.append(topRow, title, desc, tagList, actions);
+  card.append(media, body);
+  return card;
+}
 
-  grid.appendChild(fragment);
-  observeReveal(grid);
+/**
+ * Render Featured Projects và Project Archive theo danh mục đang chọn.
+ */
+export function renderProjects(filterKey = "all") {
+  const featuredGrid = document.getElementById("featured-projects-grid");
+  const archiveGrid = document.getElementById("archive-projects-grid");
+  if (!featuredGrid || !archiveGrid) return;
+
+  const publicProjects = PROJECTS.filter((project) => project.isPublic);
+  const filtered =
+    filterKey === "all"
+      ? publicProjects
+      : publicProjects.filter((project) => project.categoryKey === filterKey);
+
+  featuredGrid.replaceChildren();
+  archiveGrid.replaceChildren();
+
+  const featured = filtered.filter((project) => project.featured);
+  const archive = filtered.filter((project) => !project.featured);
+
+  const featuredFragment = document.createDocumentFragment();
+  featured.forEach((project) => featuredFragment.appendChild(createProjectCard(project)));
+  featuredGrid.appendChild(featuredFragment);
+
+  const archiveFragment = document.createDocumentFragment();
+  archive.forEach((project) => archiveFragment.appendChild(createProjectCard(project)));
+  archiveGrid.appendChild(archiveFragment);
+
+  featuredGrid.closest(".featured-projects")?.classList.toggle("is-empty", featured.length === 0);
+  archiveGrid.closest(".archive-projects")?.classList.toggle("is-empty", archive.length === 0);
+
+  observeReveal(featuredGrid);
+  observeReveal(archiveGrid);
 }

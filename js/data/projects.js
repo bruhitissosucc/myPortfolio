@@ -4,6 +4,10 @@
 export const PROJECTS = [
   {
     id: "threat-hunting-wazuh",
+    publicationStatus: "featured",
+    isPublic: true,
+    featured: true,
+    evidenceStatus: "group-work",
     categoryKey: "security",
     categoryLabel: "An ninh mạng",
     course:
@@ -11,30 +15,33 @@ export const PROJECTS = [
     period: "08/2026",
     title: "Săn lùng mối đe dọa & Phát hiện khai thác CVE-2019-11043",
     shortDesc:
-      "Tái hiện lỗ hổng RCE CVE-2019-11043 trên Nginx/PHP-FPM trong lab cô lập, thu thập log bằng Wazuh SIEM/XDR, viết Hunting Query và Custom Detection Rule ánh xạ MITRE ATT&CK.",
+      "Lab cô lập kết hợp Nginx/PHP-FPM và Wazuh để thu thập log, phân tích dấu vết khai thác và xây dựng detection rule.",
     image: "assets/project-4.svg",
     tags: [
       "Wazuh SIEM/XDR",
       "Threat Hunting",
       "MITRE ATT&CK",
-      "Nginx / PHP-FPM",
-      "Docker",
-      "Ubuntu / Kali"
+      "Nginx / PHP-FPM"
     ],
     pdfFile: "Báo Cáo Đồ Án - - Săn lùng mối đe dọa - final.pdf",
     github: "",
     demo: "",
     objective:
-      "Xây dựng quy trình Threat Hunting chủ động theo giả thuyết (hypothesis-driven) kết hợp Detection Engineering nhằm phát hiện dấu vết khai thác thực thi mã từ xa (RCE) CVE-2019-11043 qua Web Server Logs và backend PHP-FPM.",
+      "Thực hành quy trình Threat Hunting theo giả thuyết, kết hợp thu thập log Web Server và Detection Engineering để phân tích dấu vết liên quan đến CVE-2019-11043.",
     steps: [
-      "Dựng môi trường lab cô lập trên VMware Workstation gồm máy Kali Linux (Attacker) và Ubuntu Server chạy Nginx/PHP-FPM + Wazuh (Agent, Manager, Indexer, Dashboard) bằng Docker.",
-      "Bind mount Nginx access.log/error.log ra Ubuntu host, cấu hình Wazuh Agent (/var/ossec/etc/ossec.conf) thu thập và giải mã bằng web-accesslog decoder.",
-      "Thực nghiệm kiểm tra và tái hiện CVE-2019-11043 bằng phuip-fpizdam; truy vấn dấu vết URL-encode, tham số PHP_VALUE/%0A trên Wazuh Discover và đối chiếu timestamp với PHP-FPM log.",
-      "Xây dựng 3 Custom Detection Rules (ID 100110, 100111, 100112) kèm rule correlation theo tần suất (5 lần/60s cùng IP) và ánh xạ MITRE ATT&CK T1190 & T1059.004, xác minh Confirmed Threat."
+      "Tham gia triển khai lab cô lập với máy Kali, Ubuntu, Nginx/PHP-FPM và Wazuh.",
+      "Thu thập và phân tích Nginx Access Log, Error Log và PHP-FPM log.",
+      "Thực hành truy vấn dữ liệu trong Wazuh và đối chiếu dấu vết theo timestamp.",
+      "Tham gia xây dựng custom detection rule và ánh xạ hoạt động sang MITRE ATT&CK.",
+      "Ghi nhận giới hạn false positive và nhu cầu kiểm thử bổ sung."
     ]
   },
   {
     id: "client-browser-security",
+    publicationStatus: "archive",
+    isPublic: true,
+    featured: false,
+    evidenceStatus: "documented",
     categoryKey: "security",
     categoryLabel: "An ninh mạng",
     course: "Môn: Bảo mật người dùng cuối • GVHD: ThS. Đỗ Phi Hưng",
@@ -46,10 +53,8 @@ export const PROJECTS = [
     tags: [
       "Web Security / XSS",
       "Chrome Manifest V3",
-      "Cookie (HttpOnly/SameSite)",
-      "CSP",
-      "DVWA",
-      "Group Policy"
+      "Cookie / CSP",
+      "DVWA"
     ],
     pdfFile: "Báo Cáo Đồ Án - Bảo mật người dùng cuối.pdf",
     github: "",
@@ -66,6 +71,10 @@ export const PROJECTS = [
   },
   {
     id: "cloud-photo-sharing",
+    publicationStatus: "archive",
+    isPublic: true,
+    featured: false,
+    evidenceStatus: "documented",
     categoryKey: "cloud",
     categoryLabel: "Cloud",
     course: "Môn: Điện toán đám mây • GVHD: ThS. Cao Tiến Thành",
@@ -78,9 +87,7 @@ export const PROJECTS = [
       "AWS S3",
       "CloudFront (OAC)",
       "AWS IAM",
-      "Node.js / Express",
-      "MongoDB Atlas",
-      "JWT / RBAC"
+      "Node.js / MongoDB"
     ],
     pdfFile: "Báo Cáo Đồ Án - Cloud Computing.pdf",
     github: "https://github.com/bruhitissosucc/CloudComputingProject",
@@ -97,6 +104,10 @@ export const PROJECTS = [
   },
   {
     id: "security-policy-smb",
+    publicationStatus: "review-needed",
+    isPublic: false,
+    featured: false,
+    evidenceStatus: "inconsistent-source",
     categoryKey: "security",
     categoryLabel: "An ninh mạng",
     course: "Môn: Quản trị hệ thống bảo mật • GVHD: ThS. Đinh Xuân Lâm",
@@ -105,14 +116,7 @@ export const PROJECTS = [
     shortDesc:
       "Thiết kế hạ tầng mạng phân hoạch IP theo bộ phận, thiết lập VPN Site-to-Site IPsec, đồng bộ dữ liệu DFS Replication với Access-Based Enumeration, phân quyền NTFS và Group Policy.",
     image: "assets/project-5.svg",
-    tags: [
-      "VPN IPsec",
-      "Group Policy (GPO)",
-      "NTFS / Share Permissions",
-      "DFS & ABE",
-      "Active Directory",
-      "Subnetting"
-    ],
+    tags: ["VPN IPsec", "Group Policy", "NTFS", "DFS & ABE"],
     pdfFile: "Báo Cáo Đồ Án - Quản Trị Hệ Thống Bảo Mật - Final.pdf",
     github: "",
     demo: "",
@@ -127,36 +131,42 @@ export const PROJECTS = [
   },
   {
     id: "network-vpn-fault-tolerance",
+    publicationStatus: "featured",
+    isPublic: true,
+    featured: true,
+    evidenceStatus: "owner-confirmed",
     categoryKey: "network",
     categoryLabel: "Mạng & Hệ thống",
     course: "Môn: Quản trị mạng • GVHD: ThS. Đinh Xuân Lâm",
     period: "11/2025",
     title: "Dịch vụ VPN & Hệ thống Fault Tolerance đa chi nhánh",
     shortDesc:
-      "Mô phỏng hạ tầng mạng doanh nghiệp 60 máy trạm (TP.HCM – Đà Lạt) trên GNS3 & VMware: triển khai VPN Site-to-Site IPsec, Multi-WAN Failover, Active-Active DC và DFS Replication.",
+      "Thiết kế sơ đồ mạng và kịch bản kiểm thử VPN/IPsec đa chi nhánh; tài liệu hiện chưa xác nhận kiểm thử WAN failover.",
     image: "assets/project-6.svg",
     tags: [
-      "Fault Tolerance",
       "VPN Site-to-Site IPsec",
       "GNS3 / Cisco IOS",
-      "Multi-WAN Failover",
-      "Windows Server DC",
-      "DFS Replication"
+      "NTFS / Sharing"
     ],
     pdfFile: "Báo Cáo Đồ Án - Quản Trị Mạng - Final.pdf",
     github: "",
     demo: "",
     objective:
-      "Nghiên cứu và triển khai đồng bộ giải pháp kết nối bảo mật (VPN Site-to-Site) kết hợp cơ chế chịu lỗi (Fault Tolerance / High Availability) giúp hệ thống doanh nghiệp nhiều chi nhánh hoạt động liên tục 24/7.",
+      "Thiết kế và mô phỏng hạ tầng mạng hai chi nhánh với VPN Site-to-Site, sơ đồ vật lý/lôgic và kịch bản kiểm thử.",
     steps: [
-      "Thiết kế sơ đồ mạng vật lý và logic cho công ty giả lập (Ân Nhân Tech — 2 chi nhánh TP.HCM & Đà Lạt, 60 máy trạm, 2 đường WAN dự phòng và 2 Domain Controller).",
-      "Cấu hình định tuyến và thiết lập đường hầm VPN Site-to-Site IPsec (IKE/ESP AES-256) trên router Cisco IOS trong GNS3, kiểm thử ping thông suốt giữa DC HCM và DC Đà Lạt.",
-      "Triển khai Active Directory Domain Services trên DC1 & DC2 đồng bộ Active-Active, kết hợp DFS Management & Replication lập lịch băng thông nhân bản dữ liệu.",
-      "Xây dựng kịch bản kiểm thử (Test case) dự phòng đường truyền, bảo mật phân quyền NTFS/Sharing (ẩn share $) và Group Policy."
+      "Thiết kế sơ đồ mạng vật lý và lôgic cho mô hình công ty giả lập có hai chi nhánh.",
+      "Chịu trách nhiệm chính cho phần nghiên cứu VPN/Fault Tolerance được nêu trong báo cáo.",
+      "Thiết kế kịch bản Test Case kiểm tra kết nối và bảo mật chia sẻ.",
+      "Thực hiện các nội dung NTFS và Sharing (ẩn share $) theo trách nhiệm được ghi nhận.",
+      "Mô tả kết quả kiểm thử dựa trên tài liệu báo cáo; không xác nhận kiểm thử WAN failover."
     ]
   },
   {
     id: "network-design-rangdong",
+    publicationStatus: "archive",
+    isPublic: true,
+    featured: false,
+    evidenceStatus: "documented",
     categoryKey: "network",
     categoryLabel: "Mạng & Hệ thống",
     course: "Môn: Thiết kế hệ thống mạng • GVHD: ThS. Đinh Xuân Lâm",
@@ -168,10 +178,8 @@ export const PROJECTS = [
     tags: [
       "Cisco IOS (GNS3)",
       "IPsec (IKE Phase 1/2)",
-      "Windows Server 2022",
-      "AD DS / DNS / SMB",
-      "Windows Firewall",
-      "Wireshark"
+      "Windows Server",
+      "AD DS / SMB"
     ],
     pdfFile: "Báo Cáo Đồ Án - Thiết kệ hệ thông mạng - Final.pdf",
     github: "",
@@ -187,6 +195,10 @@ export const PROJECTS = [
   },
   {
     id: "linux-mail-server-modoboa",
+    publicationStatus: "archive",
+    isPublic: true,
+    featured: false,
+    evidenceStatus: "documented",
     categoryKey: "network",
     categoryLabel: "Mạng & Hệ thống",
     course: "Môn: Hệ điều hành mạng • GVHD: ThS. Cao Tiến Thành",
@@ -200,8 +212,7 @@ export const PROJECTS = [
       "Modoboa",
       "Postfix / Dovecot",
       "PostgreSQL",
-      "SpamAssassin",
-      "SSL/TLS & Nginx"
+      "SpamAssassin"
     ],
     pdfFile: "Báo Cáo Đồ Án - Hệ điều hành mạng .pdf",
     github: "",

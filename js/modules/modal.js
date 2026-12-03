@@ -5,9 +5,9 @@ import { PROJECTS, getPdfUrl } from "../data/projects.js";
  */
 export function initModal() {
   const modal = document.getElementById("project-modal");
-  const projectsGrid = document.getElementById("projects-grid");
+  const projectsSection = document.getElementById("projects");
   const closeBtn = document.getElementById("modal-close-btn");
-  if (!modal || !projectsGrid || !closeBtn) return;
+  if (!modal || !projectsSection || !closeBtn) return;
 
   const modalImg = document.getElementById("modal-image");
   const modalCategory = document.getElementById("modal-category");
@@ -80,7 +80,7 @@ export function initModal() {
     }
   };
 
-  projectsGrid.addEventListener("click", (event) => {
+  projectsSection.addEventListener("click", (event) => {
     const button = event.target.closest("[data-project-id]");
     if (!button) return;
     const project = PROJECTS.find((p) => p.id === button.dataset.projectId);
