@@ -1,13 +1,14 @@
 <!DOCTYPE html>
-<html lang="vi" data-theme="light">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta
     name="description"
-    content="Portfolio cá nhân của Phạm Thanh Nhân (MSSV: 23DH112416) — Chuyên ngành An ninh mạng HUFLIT, định hướng System/Network Admin & SOC Analyst."
+    content="Portfolio of Phạm Thanh Nhân (HUFLIT Cybersecurity), focused on System and Network Administration with a secondary interest in Security Operations and SOC."
+    data-i18n-content="metadata.description"
   />
-  <title>Phạm Thanh Nhân | System/Network Admin &amp; SOC Analyst</title>
+  <title data-i18n="metadata.title">Phạm Thanh Nhân | System/Network Admin &amp; SOC Analyst</title>
 
   <!-- Áp dụng theme Sáng/Tối trước khi render để tránh chớp màn hình -->
   <script>
@@ -34,8 +35,7 @@
 <body>
   <noscript>
     <div class="app-notice">
-      Vui lòng bật JavaScript trên trình duyệt để hiển thị các thành phần của
-      trang Portfolio.
+      Enable JavaScript in your browser to display the portfolio components.
     </div>
   </noscript>
 
@@ -65,7 +65,7 @@
       if (errorBox) {
         errorBox.hidden = false;
         errorBox.innerHTML =
-          "<strong>Lưu ý:</strong> Dự án đang sử dụng ES Modules và các thành phần HTML tách rời (<code>components/</code>). Vui lòng chạy qua máy chủ web cục bộ (ví dụ <code>python -m http.server 8080</code> hoặc VS Code Live Server) thay vì mở trực tiếp bằng <code>file://</code>.";
+          "<strong>Note:</strong> This site uses ES modules and separate HTML components (<code>components/</code>). Run it through a local web server (for example, <code>python -m http.server 8080</code> or VS Code Live Server) instead of opening it directly with <code>file://</code>.";
       }
     }
   </script>

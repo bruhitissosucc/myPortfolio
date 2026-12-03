@@ -1,3 +1,5 @@
+import { t } from "./language.js";
+
 /**
  * Quản lý chuyển đổi giao diện Sáng / Tối và lưu trạng thái vào localStorage.
  */
@@ -9,14 +11,17 @@ export function initThemeToggle() {
     toggleBtn.setAttribute(
       "aria-label",
       theme === "dark"
-        ? "Chuyển sang giao diện Sáng"
-        : "Chuyển sang giao diện Tối"
+        ? t("navigation.themeToLight")
+        : t("navigation.themeToDark")
     );
   };
 
   const currentTheme =
     document.documentElement.getAttribute("data-theme") || "light";
   updateAriaLabel(currentTheme);
+  document.addEventListener("languagechange", () => {
+    updateAriaLabel(document.documentElement.getAttribute("data-theme") || "light");
+  });
 
   toggleBtn.addEventListener("click", () => {
     const active =

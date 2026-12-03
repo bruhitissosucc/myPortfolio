@@ -1,4 +1,5 @@
 import { PROJECTS, getPdfUrl } from "../data/projects.js";
+import { getProjectTranslation, t } from "./language.js";
 
 /**
  * Điều khiển Popup / Modal hiển thị chi tiết đồ án và liên kết mở báo cáo PDF.
@@ -22,62 +23,73 @@ export function initModal() {
   const modalDemo = document.getElementById("modal-demo");
 
   let lastTrigger = null;
+  let activeProjectId = null;
 
   const openModal = (project, triggerEl) => {
     lastTrigger = triggerEl || null;
+    activeProjectId = project.id;
+    renderProject(project);
+    modal.hidden = false;
+    document.body.classList.add("modal-open");
+    closeBtn.focus();
+  };
 
-    modalImg.src = project.image;
-    modalImg.alt = `Hình ảnh minh họa đồ án ${project.title}`;
-    modalCategory.textContent = project.categoryLabel;
-    modalYear.textContent = `Thời gian: ${project.period}`;
-    modalTitle.textContent = project.title;
-    modalCourse.textContent = project.course;
-    modalObjective.textContent = project.objective;
+  const renderProject = (project) => {
+    const content = getProjectTranslation(project);
+    modalImg.src = content.image;
+    modalImg.alt = `${t("projects.imageAlt")}: ${content.title}`;
+    modalCategory.textContent = content.categoryLabel;
+    modalYear.textContent = `${t("modal.period")}: ${content.period}`;
+    modalTitle.textContent = content.title;
+    modalCourse.textContent = content.course;
+    modalObjective.textContent = content.objective;
 
     modalSteps.replaceChildren();
-    project.steps.forEach((stepText) => {
+    content.steps.forEach((stepText) => {
       const li = document.createElement("li");
       li.textContent = stepText;
       modalSteps.appendChild(li);
     });
 
     modalTags.replaceChildren();
-    project.tags.forEach((tagName) => {
+    content.tags.forEach((tagName) => {
       const span = document.createElement("span");
       span.className = "tag";
       span.textContent = tagName;
       modalTags.appendChild(span);
     });
 
-    modalPdf.href = getPdfUrl(project.pdfFile);
+    modalPdf.href = getPdfUrl(content.pdfFile);
 
-    if (project.github) {
-      modalGithub.href = project.github;
+    if (content.github) {
+      modalGithub.href = content.github;
       modalGithub.hidden = false;
     } else {
       modalGithub.hidden = true;
     }
 
-    if (project.demo) {
-      modalDemo.href = project.demo;
-      modalDemo.textContent = project.demoLabel || "Xem Demo ↗";
+    if (content.demo) {
+      modalDemo.href = content.demo;
+      const demoLabel = modalDemo.querySelector("[data-i18n]");
+      if (demoLabel) demoLabel.textContent = content.demoLabel || t("modal.demo");
       modalDemo.hidden = false;
     } else {
       modalDemo.hidden = true;
     }
 
-    modal.hidden = false;
-    document.body.classList.add("modal-open");
-    closeBtn.focus();
   };
 
   const closeModal = () => {
     if (modal.hidden) return;
     modal.hidden = true;
     document.body.classList.remove("modal-open");
-    if (lastTrigger && typeof lastTrigger.focus === "function") {
-      lastTrigger.focus();
-    }
+    const projectId = activeProjectId;
+    activeProjectId = null;
+    const currentTrigger = Array.from(
+      projectsSection.querySelectorAll("[data-project-id]")
+    ).find((button) => button.dataset.projectId === projectId);
+    const focusTarget = lastTrigger?.isConnected ? lastTrigger : currentTrigger;
+    focusTarget?.focus();
   };
 
   projectsSection.addEventListener("click", (event) => {
@@ -90,6 +102,11 @@ export function initModal() {
   });
 
   closeBtn.addEventListener("click", closeModal);
+  document.addEventListener("languagechange", () => {
+    if (modal.hidden || !activeProjectId) return;
+    const project = PROJECTS.find((item) => item.id === activeProjectId);
+    if (project) renderProject(project);
+  });
 
   modal.addEventListener("click", (event) => {
     if (event.target.dataset.closeModal === "true") {

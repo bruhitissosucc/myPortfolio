@@ -1,3 +1,5 @@
+import { t } from "./language.js";
+
 /**
  * Điều khiển menu điều hướng trên thiết bị di động.
  */
@@ -9,11 +11,24 @@ export function initMobileNav() {
   const closeMenu = () => {
     navMenu.classList.remove("is-open");
     navToggle.setAttribute("aria-expanded", "false");
+    navToggle.setAttribute("aria-label", t("navigation.menuOpen"));
   };
 
   navToggle.addEventListener("click", () => {
     const isOpen = navMenu.classList.toggle("is-open");
     navToggle.setAttribute("aria-expanded", String(isOpen));
+    navToggle.setAttribute(
+      "aria-label",
+      isOpen ? t("navigation.menuClose") : t("navigation.menuOpen")
+    );
+  });
+
+  document.addEventListener("languagechange", () => {
+    const isOpen = navMenu.classList.contains("is-open");
+    navToggle.setAttribute(
+      "aria-label",
+      isOpen ? t("navigation.menuClose") : t("navigation.menuOpen")
+    );
   });
 
   navMenu.querySelectorAll("a").forEach((link) => {

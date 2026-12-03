@@ -1,10 +1,10 @@
 <section class="section" id="projects">
   <div class="container">
     <div class="section__header reveal">
-      <span class="section__eyebrow">Hạ tầng · SOC · Dự án thực hành</span>
-      <h2 class="section__title">Dự án</h2>
-      <p class="section__desc">
-        Hai dự án được trình bày nổi bật, cùng các đồ án khác trong Project Archive.
+      <span class="section__eyebrow" data-i18n="projects.eyebrow">Infrastructure · SOC · Hands-on Projects</span>
+      <h2 class="section__title" data-i18n="projects.title">Projects</h2>
+      <p class="section__desc" data-i18n="projects.description">
+        Two featured projects, alongside other coursework in the project archive.
       </p>
     </div>
 
@@ -12,7 +12,8 @@
       class="filter-bar reveal"
       id="project-filters"
       role="tablist"
-      aria-label="Lọc đồ án theo lĩnh vực"
+      aria-label="Filter projects by discipline"
+      data-i18n-aria-label="projects.filters"
     >
       <button
         type="button"
@@ -21,7 +22,7 @@
         role="tab"
         aria-selected="true"
       >
-        Tất cả <span class="filter-count" data-count="all">6</span>
+        <span data-i18n="projects.all">All</span> <span class="filter-count" data-count="all">6</span>
       </button>
       <button
         type="button"
@@ -30,7 +31,7 @@
         role="tab"
         aria-selected="false"
       >
-        An ninh mạng <span class="filter-count" data-count="security">2</span>
+        <span data-i18n="projects.security">Cybersecurity</span> <span class="filter-count" data-count="security">2</span>
       </button>
       <button
         type="button"
@@ -39,7 +40,7 @@
         role="tab"
         aria-selected="false"
       >
-        Mạng &amp; Hệ thống <span class="filter-count" data-count="network">3</span>
+        <span data-i18n="projects.network">Network &amp; Systems</span> <span class="filter-count" data-count="network">3</span>
       </button>
       <button
         type="button"
@@ -48,15 +49,15 @@
         role="tab"
         aria-selected="false"
       >
-        Cloud <span class="filter-count" data-count="cloud">1</span>
+        <span data-i18n="projects.cloud">Cloud</span> <span class="filter-count" data-count="cloud">1</span>
       </button>
     </div>
 
     <div class="featured-projects" id="featured-projects">
       <div class="project-group__header reveal">
         <div>
-          <span class="project-group__eyebrow">Featured Projects</span>
-          <h3 class="project-group__title">Dự án nổi bật</h3>
+          <span class="project-group__eyebrow" data-i18n="projects.featuredEyebrow">Featured Projects</span>
+          <h3 class="project-group__title" data-i18n="projects.featuredTitle">Featured Projects</h3>
         </div>
       </div>
       <div class="projects-grid projects-grid--featured" id="featured-projects-grid"></div>
@@ -65,8 +66,8 @@
     <div class="archive-projects" id="archive-projects">
       <div class="project-group__header reveal">
         <div>
-          <span class="project-group__eyebrow">Project Archive</span>
-          <h3 class="project-group__title">Các dự án khác</h3>
+          <span class="project-group__eyebrow" data-i18n="projects.archiveEyebrow">Project Archive</span>
+          <h3 class="project-group__title" data-i18n="projects.archiveTitle">Other Projects</h3>
         </div>
       </div>
       <div class="projects-grid projects-grid--archive" id="archive-projects-grid"></div>

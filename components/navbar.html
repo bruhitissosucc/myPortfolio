@@ -1,27 +1,39 @@
 <header class="navbar" id="navbar">
   <div class="container navbar__inner">
-    <a href="#hero" class="navbar__brand" aria-label="Trang chủ">
+    <a href="#hero" class="navbar__brand" aria-label="Home" data-i18n-aria-label="navigation.home">
       <span class="navbar__brand-dot" aria-hidden="true"></span>
       <span>ThanhNhan<span class="text-accent">.sec</span></span>
     </a>
 
-    <nav class="navbar__nav" id="nav-menu" aria-label="Điều hướng chính">
+    <nav class="navbar__nav" id="nav-menu" aria-label="Main navigation" data-i18n-aria-label="navigation.main">
       <ul class="navbar__list">
-        <li><a href="#hero" class="navbar__link is-active">Trang chủ</a></li>
-        <li><a href="#projects" class="navbar__link">Dự án</a></li>
-        <li><a href="#skills" class="navbar__link">Kỹ năng</a></li>
-        <li><a href="#about" class="navbar__link">Giới thiệu</a></li>
-        <li><a href="#contact" class="navbar__link">Liên hệ</a></li>
+        <li><a href="#hero" class="navbar__link is-active" data-i18n="navigation.home">Home</a></li>
+        <li><a href="#projects" class="navbar__link" data-i18n="navigation.projects">Projects</a></li>
+        <li><a href="#skills" class="navbar__link" data-i18n="navigation.skills">Skills</a></li>
+        <li><a href="#about" class="navbar__link" data-i18n="navigation.about">About</a></li>
+        <li><a href="#contact" class="navbar__link" data-i18n="navigation.contact">Contact</a></li>
       </ul>
     </nav>
 
     <div class="navbar__actions">
+      <div
+        class="language-switch"
+        role="group"
+        aria-label="Choose language"
+        data-i18n-aria-label="navigation.language"
+      >
+        <button type="button" class="language-switch__button" data-language="en" aria-pressed="true">EN</button>
+        <button type="button" class="language-switch__button" data-language="vi" aria-pressed="false">VI</button>
+      </div>
+
       <button
         type="button"
         class="icon-btn"
         id="theme-toggle"
-        aria-label="Chuyển đổi giao diện Sáng/Tối"
-        title="Chuyển đổi Sáng/Tối"
+        aria-label="Toggle light/dark theme"
+        title="Toggle light/dark theme"
+        data-i18n-aria-label="navigation.theme"
+        data-i18n-title="navigation.theme"
       >
         <svg
           class="icon-sun"
@@ -54,7 +66,8 @@
         type="button"
         class="icon-btn navbar__toggle"
         id="nav-toggle"
-        aria-label="Mở menu điều hướng"
+        aria-label="Open navigation menu"
+        data-i18n-aria-label="navigation.menuOpen"
         aria-expanded="false"
         aria-controls="nav-menu"
       >

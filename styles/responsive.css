@@ -72,3 +72,43 @@
     padding: 1.4rem;
   }
 }
+
+@media (max-width: 380px) {
+  .navbar .container {
+    width: calc(100% - 1rem);
+  }
+
+  .navbar__inner {
+    gap: 0.5rem;
+  }
+
+  .navbar__brand {
+    gap: 0.35rem;
+    font-size: 0.9rem;
+  }
+
+  .navbar__actions {
+    gap: 0.3rem;
+  }
+
+  .navbar__actions .icon-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .language-switch__button {
+    min-width: 1.75rem;
+    padding: 0.25rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .contact-info,
+  .contact-action {
+    min-width: 0;
+  }
+
+  .contact-info__value-row {
+    flex-wrap: wrap;
+  }
+}

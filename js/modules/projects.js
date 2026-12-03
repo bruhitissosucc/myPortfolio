@@ -1,5 +1,8 @@
 import { PROJECTS, getPdfUrl } from "../data/projects.js";
 import { observeReveal } from "./reveal.js";
+import { getProjectTranslation, t } from "./language.js";
+
+let activeFilter = "all";
 
 /**
  * Khởi tạo thanh lọc danh mục đồ án theo lĩnh vực.
@@ -26,6 +29,7 @@ export function initProjectFilters() {
     if (!btn) return;
 
     const filterValue = btn.dataset.filter || "all";
+    activeFilter = filterValue;
     filterBar.querySelectorAll(".filter-btn").forEach((item) => {
       const active = item === btn;
       item.classList.toggle("is-active", active);
@@ -34,12 +38,15 @@ export function initProjectFilters() {
 
     renderProjects(filterValue);
   });
+
+  document.addEventListener("languagechange", () => renderProjects(activeFilter));
 }
 
 /**
  * Tạo một thẻ dự án dùng chung cho phần Featured và Project Archive.
  */
 function createProjectCard(project) {
+  const content = getProjectTranslation(project);
   const card = document.createElement("article");
   card.className = "project-card reveal";
 
@@ -47,7 +54,7 @@ function createProjectCard(project) {
   media.className = "project-card__media";
   const img = document.createElement("img");
   img.src = project.image;
-  img.alt = `Sơ đồ minh họa cho dự án ${project.title}`;
+  img.alt = `${t("projects.imageAlt")}: ${content.title}`;
   img.loading = "lazy";
   media.appendChild(img);
 
@@ -59,7 +66,7 @@ function createProjectCard(project) {
 
   const category = document.createElement("span");
   category.className = "project-card__category";
-  category.textContent = project.categoryLabel;
+  category.textContent = content.categoryLabel;
 
   const period = document.createElement("span");
   period.className = "project-card__period";
@@ -69,11 +76,11 @@ function createProjectCard(project) {
 
   const title = document.createElement("h3");
   title.className = "project-card__title";
-  title.textContent = project.title;
+  title.textContent = content.title;
 
   const desc = document.createElement("p");
   desc.className = "project-card__desc";
-  desc.textContent = project.shortDesc;
+  desc.textContent = content.shortDesc;
 
   const tagList = document.createElement("div");
   tagList.className = "tag-list";
@@ -91,7 +98,7 @@ function createProjectCard(project) {
   detailBtn.type = "button";
   detailBtn.className = "btn btn--primary btn--sm";
   detailBtn.dataset.projectId = project.id;
-  detailBtn.textContent = "Xem tổng quan";
+  detailBtn.textContent = t("projects.viewOverview");
 
   const linksWrap = document.createElement("div");
   linksWrap.className = "project-card__links";
@@ -102,7 +109,7 @@ function createProjectCard(project) {
     pdfLink.target = "_blank";
     pdfLink.rel = "noopener noreferrer";
     pdfLink.className = "project-link";
-    pdfLink.textContent = "Báo cáo PDF ↗";
+    pdfLink.textContent = t("projects.pdfReport");
     linksWrap.appendChild(pdfLink);
   }
 

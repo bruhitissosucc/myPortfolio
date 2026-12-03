@@ -1,3 +1,5 @@
+import { t } from "./language.js";
+
 /**
  * Nút sao chép nhanh địa chỉ email.
  */
@@ -6,6 +8,21 @@ export function initCopyEmail() {
   if (!copyBtn) return;
 
   let resetTimer = null;
+  let copyState = "idle";
+
+  const copyLabel = copyBtn.querySelector("[data-i18n]");
+  const updateCopyLabel = () => {
+    if (!copyLabel) return;
+    const key =
+      copyState === "success"
+        ? "contact.copiedEmail"
+        : copyState === "error"
+          ? "contact.copyFailed"
+          : "contact.copyEmail";
+    copyLabel.textContent = t(key);
+  };
+
+  document.addEventListener("languagechange", updateCopyLabel);
 
   copyBtn.addEventListener("click", async () => {
     const value = copyBtn.dataset.copy || "";
@@ -23,13 +40,16 @@ export function initCopyEmail() {
         document.body.removeChild(tempInput);
       }
 
-      copyBtn.textContent = "Đã sao chép!";
+      copyState = "success";
+      updateCopyLabel();
       clearTimeout(resetTimer);
       resetTimer = setTimeout(() => {
-        copyBtn.textContent = "Sao chép";
+        copyState = "idle";
+        updateCopyLabel();
       }, 2000);
     } catch {
-      copyBtn.textContent = "Không thể sao chép";
+      copyState = "error";
+      updateCopyLabel();
     }
   });
 }

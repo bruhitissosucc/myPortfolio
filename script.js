@@ -2,6 +2,7 @@
    MAIN ENTRY POINT — PORTFOLIO MODULAR APPLICATION
    ========================================================================== */
 import { loadComponents } from "./js/modules/componentLoader.js";
+import { initI18n, t } from "./js/modules/language.js";
 import { initThemeToggle } from "./js/modules/theme.js";
 import { initMobileNav, initScrollSpy } from "./js/modules/navigation.js";
 import { initProjectFilters, renderProjects } from "./js/modules/projects.js";
@@ -13,6 +14,7 @@ async function bootstrap() {
   try {
     await loadComponents();
 
+    initI18n();
     initThemeToggle();
     initMobileNav();
     initScrollSpy();
@@ -31,8 +33,7 @@ async function bootstrap() {
     const errorBox = document.getElementById("app-error");
     if (errorBox) {
       errorBox.hidden = false;
-      errorBox.textContent =
-        "Không thể tải đầy đủ giao diện. Hãy đảm bảo bạn đang truy cập qua máy chủ HTTP (ví dụ http://127.0.0.1:8080).";
+      errorBox.textContent = t("runtime.loadError");
     }
     console.error("Bootstrap error:", error);
   }
