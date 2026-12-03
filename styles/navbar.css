@@ -69,6 +69,25 @@
   gap: 0.6rem;
 }
 
+.language-toggle {
+  min-width: 44px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color var(--transition), border-color var(--transition);
+}
+
+.language-toggle:hover {
+  background-color: var(--surface-hover);
+  border-color: var(--border-strong);
+}
+
 /* Toggle icon Sáng/Tối */
 [data-theme="light"] .icon-sun {
   display: none;

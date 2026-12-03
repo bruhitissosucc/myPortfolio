@@ -1,4 +1,5 @@
 import { PROJECTS, getPdfUrl } from "../data/projects.js";
+import { getLocalizedProject, getTranslation } from "./language.js";
 
 /**
  * Điều khiển Popup / Modal hiển thị chi tiết đồ án và liên kết mở báo cáo PDF.
@@ -22,14 +23,17 @@ export function initModal() {
   const modalDemo = document.getElementById("modal-demo");
 
   let lastTrigger = null;
+  let currentProject = null;
 
   const openModal = (project, triggerEl) => {
     lastTrigger = triggerEl || null;
+    currentProject = project;
+    project = getLocalizedProject(project);
 
     modalImg.src = project.image;
     modalImg.alt = `Hình ảnh minh họa đồ án ${project.title}`;
     modalCategory.textContent = project.categoryLabel;
-    modalYear.textContent = `Thời gian: ${project.period}`;
+    modalYear.textContent = `${getTranslation("modal.categoryYear")} ${project.period}`;
     modalTitle.textContent = project.title;
     modalCourse.textContent = project.course;
     modalObjective.textContent = project.objective;
@@ -60,7 +64,10 @@ export function initModal() {
 
     if (project.demo) {
       modalDemo.href = project.demo;
-      modalDemo.textContent = project.demoLabel || "Xem Demo ↗";
+      modalDemo.textContent =
+        document.documentElement.lang === "en"
+          ? project.demoLabel?.replace("Video Demo", "Video Demo").replace("Live Web", "Live Web") || "View Demo ↗"
+          : project.demoLabel || "Xem Demo ↗";
       modalDemo.hidden = false;
     } else {
       modalDemo.hidden = true;
@@ -100,6 +107,12 @@ export function initModal() {
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && !modal.hidden) {
       closeModal();
+    }
+  });
+
+  window.addEventListener("languagechange", () => {
+    if (!modal.hidden && currentProject) {
+      openModal(currentProject, lastTrigger);
     }
   });
 }

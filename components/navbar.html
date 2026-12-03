@@ -1,27 +1,36 @@
 <header class="navbar" id="navbar">
   <div class="container navbar__inner">
-    <a href="#hero" class="navbar__brand" aria-label="Trang chủ">
+    <a href="#hero" class="navbar__brand" data-i18n-aria="nav.home">
       <span class="navbar__brand-dot" aria-hidden="true"></span>
       <span>ThanhNhan<span class="text-accent">.sec</span></span>
     </a>
 
-    <nav class="navbar__nav" id="nav-menu" aria-label="Điều hướng chính">
+    <nav class="navbar__nav" id="nav-menu" data-i18n-aria="nav.aria">
       <ul class="navbar__list">
-        <li><a href="#hero" class="navbar__link is-active">Trang chủ</a></li>
-        <li><a href="#projects" class="navbar__link">Dự án</a></li>
-        <li><a href="#skills" class="navbar__link">Kỹ năng</a></li>
-        <li><a href="#about" class="navbar__link">Giới thiệu</a></li>
-        <li><a href="#contact" class="navbar__link">Liên hệ</a></li>
+        <li><a href="#hero" class="navbar__link is-active" data-i18n="nav.home">Trang chủ</a></li>
+        <li><a href="#projects" class="navbar__link" data-i18n="nav.projects">Dự án</a></li>
+        <li><a href="#skills" class="navbar__link" data-i18n="nav.skills">Kỹ năng</a></li>
+        <li><a href="#about" class="navbar__link" data-i18n="nav.about">Giới thiệu</a></li>
+        <li><a href="#contact" class="navbar__link" data-i18n="nav.contact">Liên hệ</a></li>
       </ul>
     </nav>
 
     <div class="navbar__actions">
       <button
         type="button"
+        class="language-toggle"
+        id="language-toggle"
+        aria-label="Chuyển ngôn ngữ"
+      >
+        EN
+      </button>
+
+      <button
+        type="button"
         class="icon-btn"
         id="theme-toggle"
-        aria-label="Chuyển đổi giao diện Sáng/Tối"
-        title="Chuyển đổi Sáng/Tối"
+        data-i18n-aria="theme.switch"
+        data-i18n-title="theme.title"
       >
         <svg
           class="icon-sun"
@@ -54,7 +63,7 @@
         type="button"
         class="icon-btn navbar__toggle"
         id="nav-toggle"
-        aria-label="Mở menu điều hướng"
+        data-i18n-aria="mobile.open"
         aria-expanded="false"
         aria-controls="nav-menu"
       >
