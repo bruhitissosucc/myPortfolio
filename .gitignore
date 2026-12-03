@@ -17,7 +17,13 @@
 # ==========================================
 
 /reports/
-/assets/Exported/
+/assets/Exported/*
+!/assets/Exported/Báo Cáo Đồ Án - Bảo mật người dùng cuối.pdf
+!/assets/Exported/Báo Cáo Đồ Án - Cloud Computing.pdf
+!/assets/Exported/Báo Cáo Đồ Án - Hệ điều hành mạng .pdf
+!/assets/Exported/Báo Cáo Đồ Án - Quản Trị Mạng - Final.pdf
+!/assets/Exported/Báo Cáo Đồ Án - Săn lùng mối đe dọa - final.pdf
+!/assets/Exported/Báo Cáo Đồ Án - Thiết kệ hệ thông mạng - Final.pdf
 /assets/cv-example.pdf
 
 # ==========================================

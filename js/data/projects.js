@@ -23,7 +23,7 @@ export const PROJECTS = [
       "MITRE ATT&CK",
       "Nginx / PHP-FPM"
     ],
-    pdfFile: "Báo Cáo Đồ Án - - Săn lùng mối đe dọa - final.pdf",
+    pdfFile: "Báo Cáo Đồ Án - Săn lùng mối đe dọa - final.pdf",
     github: "",
     demo: "",
     objective:
