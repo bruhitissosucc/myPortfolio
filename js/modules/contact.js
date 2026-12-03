@@ -1,5 +1,3 @@
-import { getTranslation } from "./language.js";
-
 /**
  * Nút sao chép nhanh địa chỉ email.
  */
@@ -25,16 +23,13 @@ export function initCopyEmail() {
         document.body.removeChild(tempInput);
       }
 
-      const label = document.getElementById("copy-email-label");
-      if (label) label.textContent = getTranslation("contact.copied");
+      copyBtn.textContent = "Đã sao chép!";
       clearTimeout(resetTimer);
       resetTimer = setTimeout(() => {
-        const label = document.getElementById("copy-email-label");
-        if (label) label.textContent = getTranslation("contact.copy");
+        copyBtn.textContent = "Sao chép";
       }, 2000);
     } catch {
-      const label = document.getElementById("copy-email-label");
-      if (label) label.textContent = getTranslation("contact.copyFailed");
+      copyBtn.textContent = "Không thể sao chép";
     }
   });
 }

@@ -8,13 +8,11 @@ import { initProjectFilters, renderProjects } from "./js/modules/projects.js";
 import { initModal } from "./js/modules/modal.js";
 import { initCopyEmail } from "./js/modules/contact.js";
 import { initScrollReveal, initFooterYear } from "./js/modules/reveal.js";
-import { initLanguage } from "./js/modules/language.js";
 
 async function bootstrap() {
   try {
     await loadComponents();
 
-    initLanguage();
     initThemeToggle();
     initMobileNav();
     initScrollSpy();
