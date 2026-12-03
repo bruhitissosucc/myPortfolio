@@ -8,6 +8,24 @@
   align-items: start;
 }
 
+.contact-action {
+  padding: 2rem;
+  border-radius: var(--radius-md);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.contact-action__title {
+  margin: 0 0 0.75rem;
+  font-size: 1.2rem;
+}
+
+.contact-action p {
+  margin: 0 0 1.25rem;
+  color: var(--text-secondary);
+}
+
 .contact-info,
 .contact-form {
   padding: 2rem;

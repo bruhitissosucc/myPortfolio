@@ -3,7 +3,8 @@
    ========================================================================== */
 @media (max-width: 900px) {
   .hero__grid,
-  .contact-grid {
+  .contact-grid,
+  .about-grid {
     grid-template-columns: 1fr;
     gap: 2.5rem;
   }
@@ -17,7 +18,9 @@
   }
 
   .skills-grid,
-  .projects-grid {
+  .projects-grid,
+  .projects-grid--featured,
+  .highlights-grid {
     grid-template-columns: 1fr;
   }
 }
@@ -64,6 +67,7 @@
 
   .contact-info,
   .contact-form,
+  .contact-action,
   .modal__body {
     padding: 1.4rem;
   }

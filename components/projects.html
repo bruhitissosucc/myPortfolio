@@ -1,12 +1,10 @@
 <section class="section" id="projects">
   <div class="container">
     <div class="section__header reveal">
-      <span class="section__eyebrow">Báo cáo thực nghiệm tại HUFLIT</span>
-      <h2 class="section__title">Đồ án &amp; Dự án tiêu biểu</h2>
+      <span class="section__eyebrow">Hạ tầng · SOC · Dự án thực hành</span>
+      <h2 class="section__title">Dự án</h2>
       <p class="section__desc">
-        Danh sách toàn bộ 7 đồ án thực tế được tổng hợp từ thư mục báo cáo.
-        Chọn danh mục để lọc hoặc nhấn <strong>Xem chi tiết</strong> để xem
-        quy trình thực nghiệm và mở báo cáo PDF gốc.
+        Hai dự án được trình bày nổi bật, cùng các đồ án khác trong Project Archive.
       </p>
     </div>
 
@@ -23,7 +21,7 @@
         role="tab"
         aria-selected="true"
       >
-        Tất cả <span class="filter-count" data-count="all">7</span>
+        Tất cả <span class="filter-count" data-count="all">6</span>
       </button>
       <button
         type="button"
@@ -32,7 +30,7 @@
         role="tab"
         aria-selected="false"
       >
-        An ninh mạng <span class="filter-count" data-count="security">3</span>
+        An ninh mạng <span class="filter-count" data-count="security">2</span>
       </button>
       <button
         type="button"
@@ -54,6 +52,24 @@
       </button>
     </div>
 
-    <div class="projects-grid" id="projects-grid"></div>
+    <div class="featured-projects" id="featured-projects">
+      <div class="project-group__header reveal">
+        <div>
+          <span class="project-group__eyebrow">Featured Projects</span>
+          <h3 class="project-group__title">Dự án nổi bật</h3>
+        </div>
+      </div>
+      <div class="projects-grid projects-grid--featured" id="featured-projects-grid"></div>
+    </div>
+
+    <div class="archive-projects" id="archive-projects">
+      <div class="project-group__header reveal">
+        <div>
+          <span class="project-group__eyebrow">Project Archive</span>
+          <h3 class="project-group__title">Các dự án khác</h3>
+        </div>
+      </div>
+      <div class="projects-grid projects-grid--archive" id="archive-projects-grid"></div>
+    </div>
   </div>
 </section>
