@@ -25,7 +25,7 @@
   }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 900px) {
   .section {
     padding: 4rem 0;
   }
@@ -66,9 +66,7 @@
   }
 
   .contact-info,
-  .contact-form,
-  .contact-action,
-  .modal__body {
+  .contact-action {
     padding: 1.4rem;
   }
 }

@@ -5,23 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta
     name="description"
-    content="Portfolio of Phạm Thanh Nhân (HUFLIT Cybersecurity), focused on System and Network Administration with a secondary interest in Security Operations and SOC."
+    content="Portfolio of Phạm Thanh Nhân, an IT student specializing in Cybersecurity and targeting System, Network, and IT Support roles."
     data-i18n-content="metadata.description"
   />
-  <title data-i18n="metadata.title">Phạm Thanh Nhân | System/Network Admin &amp; SOC Analyst</title>
+  <title data-i18n="metadata.title">PHAM THANH NHAN | IT Portfolio</title>
   <link rel="icon" type="image/jpeg" href="assets/favicon.jpg" />
 
-  <!-- Áp dụng theme Sáng/Tối trước khi render để tránh chớp màn hình -->
-  <script>
-    (function () {
-      const savedTheme = localStorage.getItem("portfolio-theme");
-      const prefersDark =
-        window.matchMedia &&
-        window.matchMedia("(prefers-color-scheme: dark)").matches;
-      const theme = savedTheme || (prefersDark ? "dark" : "light");
-      document.documentElement.setAttribute("data-theme", theme);
-    })();
-  </script>
+  <script src="js/theme-init.js"></script>
 
   <!-- Font chữ hiện đại (tự động dùng font hệ thống nếu offline) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -56,9 +46,6 @@
 
   <!-- Footer -->
   <div data-component="components/footer.html"></div>
-
-  <!-- Popup / Modal chi tiết đồ án -->
-  <div data-component="components/project-modal.html"></div>
 
   <script>
     if (window.location.protocol === "file:") {

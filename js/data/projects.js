@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DỮ LIỆU 7 ĐỒ ÁN TRÍCH XUẤT TỪ THƯ MỤC assets/Exported/
+   Dữ liệu dự án công khai
    ========================================================================== */
 export const PROJECTS = [
   {
@@ -23,7 +23,7 @@ export const PROJECTS = [
       "MITRE ATT&CK",
       "Nginx / PHP-FPM"
     ],
-    pdfFile: "Báo Cáo Đồ Án - Săn lùng mối đe dọa - final.pdf",
+    caseStudyUrl: "projects/case-study.html?id=threat-hunting-wazuh",
     github: "",
     demo: "",
     objective:
@@ -56,7 +56,7 @@ export const PROJECTS = [
       "Cookie / CSP",
       "DVWA"
     ],
-    pdfFile: "Báo Cáo Đồ Án - Bảo mật người dùng cuối.pdf",
+    caseStudyUrl: "projects/case-study.html?id=client-browser-security",
     github: "",
     demo: "https://youtu.be/BwyXI3NRFZo?si=RIijpFCswfNSotVc",
     demoLabel: "Video Demo ↗",
@@ -89,7 +89,7 @@ export const PROJECTS = [
       "AWS IAM",
       "Node.js / MongoDB"
     ],
-    pdfFile: "Báo Cáo Đồ Án - Cloud Computing.pdf",
+    caseStudyUrl: "projects/case-study.html?id=cloud-photo-sharing",
     github: "https://github.com/bruhitissosucc/CloudComputingProject",
     demo: "https://cloudcomputingproject-csnt.onrender.com/",
     demoLabel: "Live Web ↗",
@@ -117,7 +117,7 @@ export const PROJECTS = [
       "Thiết kế hạ tầng mạng phân hoạch IP theo bộ phận, thiết lập VPN Site-to-Site IPsec, đồng bộ dữ liệu DFS Replication với Access-Based Enumeration, phân quyền NTFS và Group Policy.",
     image: "assets/project-5.svg",
     tags: ["VPN IPsec", "Group Policy", "NTFS", "DFS & ABE"],
-    pdfFile: "Báo Cáo Đồ Án - Quản Trị Hệ Thống Bảo Mật - Final.pdf",
+    caseStudyUrl: "projects/case-study.html?id=security-policy-smb",
     github: "",
     demo: "",
     objective:
@@ -148,7 +148,7 @@ export const PROJECTS = [
       "GNS3 / Cisco IOS",
       "NTFS / Sharing"
     ],
-    pdfFile: "Báo Cáo Đồ Án - Quản Trị Mạng - Final.pdf",
+    caseStudyUrl: "projects/case-study.html?id=network-vpn-fault-tolerance",
     github: "",
     demo: "",
     objective:
@@ -181,7 +181,7 @@ export const PROJECTS = [
       "Windows Server",
       "AD DS / SMB"
     ],
-    pdfFile: "Báo Cáo Đồ Án - Thiết kệ hệ thông mạng - Final.pdf",
+    caseStudyUrl: "projects/case-study.html?id=network-design-rangdong",
     github: "",
     demo: "",
     objective:
@@ -214,7 +214,7 @@ export const PROJECTS = [
       "PostgreSQL",
       "SpamAssassin"
     ],
-    pdfFile: "Báo Cáo Đồ Án - Hệ điều hành mạng .pdf",
+    caseStudyUrl: "projects/case-study.html?id=linux-mail-server-modoboa",
     github: "",
     demo: "https://youtu.be/nCDSQfTV7tE?si=AY8aGDUhD1ssPdgp",
     demoLabel: "Video Cài đặt ↗",
@@ -228,10 +228,3 @@ export const PROJECTS = [
     ]
   }
 ];
-
-/**
- * Tạo đường dẫn URL an toàn cho các tệp PDF có dấu cách và tiếng Việt có dấu.
- */
-export function getPdfUrl(pdfFile) {
-  return encodeURI(`assets/Exported/${pdfFile}`);
-}

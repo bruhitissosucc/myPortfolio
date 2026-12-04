@@ -1,4 +1,4 @@
-import { PROJECTS, getPdfUrl } from "../data/projects.js";
+import { PROJECTS } from "../data/projects.js";
 import { observeReveal } from "./reveal.js";
 import { getProjectTranslation, t } from "./language.js";
 
@@ -94,24 +94,13 @@ function createProjectCard(project) {
   const actions = document.createElement("div");
   actions.className = "project-card__actions";
 
-  const detailBtn = document.createElement("button");
-  detailBtn.type = "button";
+  const detailBtn = document.createElement("a");
   detailBtn.className = "btn btn--primary btn--sm";
-  detailBtn.dataset.projectId = project.id;
+  detailBtn.href = project.caseStudyUrl;
   detailBtn.textContent = t("projects.viewOverview");
 
   const linksWrap = document.createElement("div");
   linksWrap.className = "project-card__links";
-
-  if (project.pdfFile) {
-    const pdfLink = document.createElement("a");
-    pdfLink.href = getPdfUrl(project.pdfFile);
-    pdfLink.target = "_blank";
-    pdfLink.rel = "noopener noreferrer";
-    pdfLink.className = "project-link";
-    pdfLink.textContent = t("projects.pdfReport");
-    linksWrap.appendChild(pdfLink);
-  }
 
   if (project.github) {
     const githubLink = document.createElement("a");

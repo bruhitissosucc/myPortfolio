@@ -48,6 +48,8 @@ export function translatePage(root = document) {
     });
   });
 
+  document.title = t("metadata.title");
+
   document.documentElement.lang = currentLanguage;
   document.querySelectorAll("[data-language]").forEach((button) => {
     const active = button.dataset.language === currentLanguage;

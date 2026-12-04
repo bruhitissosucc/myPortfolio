@@ -2,20 +2,20 @@
    BIẾN GIAO DIỆN (LIGHT / DARK THEME)
    ========================================================================== */
 :root {
-  --bg: #ffffff;
-  --bg-muted: #f8fafc;
+  --bg: #f4f5f2;
+  --bg-muted: #eef0ec;
   --surface: #ffffff;
   --surface-hover: #f1f5f9;
   --border: #e2e8f0;
   --border-strong: #cbd5e1;
 
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --text-muted: #64748b;
+  --text-primary: #17212b;
+  --text-secondary: #52616b;
+  --text-muted: #667681;
 
-  --accent: #2563eb;
-  --accent-hover: #1d4ed8;
-  --accent-soft: rgba(37, 99, 235, 0.1);
+  --accent: #167d8d;
+  --accent-hover: #106976;
+  --accent-soft: rgba(22, 125, 141, 0.1);
 
   --success: #059669;
   --success-soft: rgba(5, 150, 105, 0.12);
@@ -27,9 +27,9 @@
   --shadow-md: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
   --shadow-lg: 0 24px 48px -12px rgba(15, 23, 42, 0.16);
 
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
 
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI",
     Roboto, sans-serif;
@@ -40,20 +40,20 @@
 }
 
 [data-theme="dark"] {
-  --bg: #0b1120;
-  --bg-muted: #0f172a;
-  --surface: #111827;
-  --surface-hover: #1e293b;
+  --bg: #101820;
+  --bg-muted: #141f29;
+  --surface: #18232d;
+  --surface-hover: #22313d;
   --border: #1e293b;
   --border-strong: #334155;
 
-  --text-primary: #f8fafc;
-  --text-secondary: #cbd5e1;
-  --text-muted: #94a3b8;
+  --text-primary: #e8eef2;
+  --text-secondary: #a5b3bc;
+  --text-muted: #91a1aa;
 
-  --accent: #3b82f6;
-  --accent-hover: #60a5fa;
-  --accent-soft: rgba(59, 130, 246, 0.15);
+  --accent: #43bccd;
+  --accent-hover: #66cbd7;
+  --accent-soft: rgba(67, 188, 205, 0.15);
 
   --success: #10b981;
   --success-soft: rgba(16, 185, 129, 0.15);

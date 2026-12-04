@@ -6,7 +6,6 @@ import { initI18n, t } from "./js/modules/language.js";
 import { initThemeToggle } from "./js/modules/theme.js";
 import { initMobileNav, initScrollSpy } from "./js/modules/navigation.js";
 import { initProjectFilters, renderProjects } from "./js/modules/projects.js";
-import { initModal } from "./js/modules/modal.js";
 import { initCopyEmail } from "./js/modules/contact.js";
 import { initScrollReveal, initFooterYear } from "./js/modules/reveal.js";
 
@@ -20,7 +19,6 @@ async function bootstrap() {
     initScrollSpy();
     initProjectFilters();
     renderProjects("all");
-    initModal();
     initCopyEmail();
     initScrollReveal();
     initFooterYear();

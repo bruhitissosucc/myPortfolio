@@ -1,13 +1,14 @@
 export const translations = {
   en: {
     metadata: {
-      title: "Phạm Thanh Nhân | System/Network Admin & SOC Analyst",
+      title: "PHAM THANH NHAN | IT Portfolio",
       description:
         "Portfolio of Thanh Nhan Pham (HUFLIT Cybersecurity), focused on System and Network Administration with a secondary interest in Security Operations and SOC."
     },
     navigation: {
       home: "Home",
       projects: "Projects",
+      snapshot: "Snapshot",
       skills: "Skills",
       about: "About",
       contact: "Contact",
@@ -21,15 +22,11 @@ export const translations = {
       themeToDark: "Switch to dark theme"
     },
     hero: {
-      greeting: "Hello, I'm",
+      greeting: "IT Student",
       education:
-        "Faculty of Information Technology — Cybersecurity • Ho Chi Minh City University of Foreign Languages and Information Technology (HUFLIT)",
-      studentId: "Student ID",
-      bioStart:
-        "A Cybersecurity student at HUFLIT focused on ",
-      bioMiddle:
-        ". Hands-on experience with VPNs, network design, Windows/Linux services, and threat hunting with ",
-      bioEnd: ", with a secondary interest in SOC Analyst roles.",
+        "Information Technology — Cybersecurity specialization • HUFLIT • Expected graduation: 2027",
+      bio:
+        "IT student building practical experience in network configuration, Windows/Linux services, connectivity troubleshooting, and security monitoring.",
       projects: "View projects",
       contact: "Contact",
       socialLinks: "Social links",
@@ -37,20 +34,20 @@ export const translations = {
       status: "HUFLIT • Cybersecurity"
     },
     highlights: {
-      eyebrow: "Technical Highlights",
-      title: "Core Focus",
-      primary: "Primary",
-      primaryTitle: "System & Network Administration",
-      primaryDescription:
-        "Network design, VPNs, routing, Windows/Linux services, and access control.",
-      secondary: "Secondary",
-      secondaryTitle: "Security Operations / SOC",
-      secondaryDescription:
-        "Log collection, threat hunting, event analysis, and detection engineering.",
-      crossCutting: "Cross-cutting",
-      crossCuttingTitle: "Systems Security",
-      crossCuttingDescription:
-        "Applying least privilege, reviewing configurations, and analyzing access."
+      eyebrow: "Technical Snapshot",
+      title: "Capabilities",
+      systemsTitle: "System Administration",
+      systemsDescription:
+        "Windows/Linux services, Active Directory, file sharing, and access control.",
+      networkTitle: "Network Infrastructure",
+      networkDescription:
+        "IP addressing, routing, GNS3/Cisco IOS labs, IPsec VPN, and SMB connectivity.",
+      supportTitle: "IT Support & Troubleshooting",
+      supportDescription:
+        "Connectivity checks, service verification, log review, issue reproduction, and change testing.",
+      securityTitle: "Security Monitoring",
+      securityDescription:
+        "Wazuh log collection, threat-hunting exercises, event correlation, and MITRE ATT&CK mapping."
     },
     projects: {
       eyebrow: "Infrastructure · SOC · Hands-on Projects",
@@ -67,7 +64,6 @@ export const translations = {
       archiveEyebrow: "Project Archive",
       archiveTitle: "Other Projects",
       viewOverview: "View overview",
-      pdfReport: "PDF report ↗",
       imageAlt: "Illustrative diagram for the project"
     },
     skills: {
@@ -84,18 +80,22 @@ export const translations = {
     about: {
       eyebrow: "About & Education",
       title: "Academic and Career Direction",
-      paragraphOne:
-        "Phạm Thanh Nhân is a Cybersecurity student at HUFLIT, developing skills in networking, systems administration, and security operations.",
-      paragraphTwoStart:
-        "The primary career direction is System / Network Administration. ",
-      paragraphTwoEnd:
-        "Security Operations / SOC is a complementary area of development, informed by hands-on threat hunting and log analysis.",
+      directionTitle: "Professional Direction",
+      directionText:
+        "System and Network Administration is the primary career direction, with IT Support as a related entry-level path. Cybersecurity provides supporting knowledge for monitoring, access control, and secure operations.",
+      approachTitle: "Technical Working Approach",
+      approachOne: "Understand the issue before changing configuration.",
+      approachTwo: "Check connectivity and service status.",
+      approachThree: "Read logs and identify likely root causes.",
+      approachFour: "Reproduce errors and test fixes.",
+      approachFive: "Document technical changes and outcomes.",
       school: "University",
       faculty: "Faculty",
       major: "Major",
       schoolValue: "Ho Chi Minh City University of Foreign Languages and Information Technology (HUFLIT)",
       facultyValue: "Information Technology",
-      majorValue: "Cybersecurity"
+      majorValue: "Cybersecurity",
+      graduation: "Expected graduation"
     },
     contact: {
       eyebrow: "Get in touch",
@@ -104,7 +104,7 @@ export const translations = {
         "Open to discussing internship or job opportunities in System & Network Administration or SOC Analyst roles.",
       directTitle: "Contact details",
       directDescription:
-        "Phạm Thanh Nhân — Student ID: 23DH112416, Cybersecurity (HUFLIT). Reach out using the channels below.",
+        "Use email or GitHub for internship and technical project discussions.",
       email: "Email",
       copyEmail: "Copy",
       copiedEmail: "Copied!",
@@ -119,31 +119,37 @@ export const translations = {
       affiliation: "HUFLIT Cybersecurity",
       backToTop: "Back to top ↑"
     },
-    modal: {
-      close: "Close project details",
-      period: "Period",
-      objective: "Project objective",
-      technologies: "Technologies",
-      steps: "Implementation & documented outcomes",
-      report: "View PDF report",
-      github: "GitHub source",
-      demo: "View demo ↗",
-      course: "Course"
-    },
     runtime: {
       loadError:
         "The page could not be fully loaded. Make sure you are accessing it through an HTTP server (for example, http://127.0.0.1:8080)."
+    },
+    caseStudy: {
+      back: "Back to projects",
+      notFound: "Project not found",
+      notFoundMessage: "This project is unavailable or may have been removed.",
+      period: "Period",
+      ownership: "Ownership",
+      ownershipConfirmed: "Personal responsibility confirmed",
+      ownershipGroup: "Collaborative group work",
+      ownershipDocumented: "Documented project work",
+      ownershipReview: "Ownership requires confirmation",
+      overview: "Project Overview",
+      technologies: "Technical Stack",
+      implementation: "Implementation",
+      github: "GitHub",
+      demo: "View demo"
     }
   },
   vi: {
     metadata: {
-      title: "Phạm Thanh Nhân | System/Network Admin & SOC Analyst",
+      title: "PHAM THANH NHAN | Hồ sơ năng lực IT",
       description:
         "Portfolio của Phạm Thanh Nhân (An ninh mạng HUFLIT), định hướng Quản trị Hệ thống và Mạng, đồng thời quan tâm đến Vận hành An ninh và SOC."
     },
     navigation: {
       home: "Trang chủ",
       projects: "Dự án",
+      snapshot: "Tóm tắt kỹ thuật",
       skills: "Kỹ năng",
       about: "Giới thiệu",
       contact: "Liên hệ",
@@ -157,14 +163,11 @@ export const translations = {
       themeToDark: "Chuyển sang giao diện Tối"
     },
     hero: {
-      greeting: "Xin chào, tôi là",
+      greeting: "Sinh viên Công nghệ Thông tin",
       education:
-        "Khoa Công nghệ Thông tin — Chuyên ngành An ninh mạng • Đại học Ngoại ngữ - Tin học TP.HCM (HUFLIT)",
-      studentId: "MSSV",
-      bioStart: "Sinh viên chuyên ngành An ninh mạng tại HUFLIT, định hướng ",
-      bioMiddle:
-        ". Có kinh nghiệm thực hành về VPN, thiết kế mạng, Windows/Linux services và Threat Hunting với ",
-      bioEnd: ", đồng thời quan tâm đến vai trò SOC Analyst.",
+        "Công nghệ Thông tin — Chuyên ngành An ninh mạng • HUFLIT • Dự kiến tốt nghiệp: 2027",
+      bio:
+        "Sinh viên CNTT đang xây dựng kinh nghiệm thực hành về cấu hình mạng, dịch vụ Windows/Linux, kiểm tra kết nối và giám sát an ninh.",
       projects: "Xem dự án",
       contact: "Liên hệ",
       socialLinks: "Liên kết mạng xã hội",
@@ -172,20 +175,20 @@ export const translations = {
       status: "HUFLIT • An ninh mạng"
     },
     highlights: {
-      eyebrow: "Năng lực kỹ thuật",
-      title: "Năng lực trọng tâm",
-      primary: "Chính",
-      primaryTitle: "Quản trị Hệ thống & Mạng",
-      primaryDescription:
-        "Thiết kế mạng, VPN, routing, dịch vụ Windows/Linux và kiểm soát truy cập.",
-      secondary: "Bổ trợ",
-      secondaryTitle: "Vận hành An ninh / SOC",
-      secondaryDescription:
-        "Thu thập log, threat hunting, phân tích sự kiện và detection engineering.",
-      crossCutting: "Năng lực xuyên suốt",
-      crossCuttingTitle: "An ninh hệ thống",
-      crossCuttingDescription:
-        "Áp dụng nguyên tắc least privilege, kiểm tra cấu hình và phân tích quyền truy cập."
+      eyebrow: "Tóm tắt kỹ thuật",
+      title: "Năng lực",
+      systemsTitle: "Quản trị Hệ thống",
+      systemsDescription:
+        "Dịch vụ Windows/Linux, Active Directory, chia sẻ tệp và kiểm soát truy cập.",
+      networkTitle: "Hạ tầng Mạng",
+      networkDescription:
+        "Địa chỉ IP, routing, lab GNS3/Cisco IOS, IPsec VPN và kết nối SMB.",
+      supportTitle: "Hỗ trợ IT & Khắc phục sự cố",
+      supportDescription:
+        "Kiểm tra kết nối, trạng thái dịch vụ, log, tái hiện lỗi và kiểm thử thay đổi.",
+      securityTitle: "Giám sát An ninh",
+      securityDescription:
+        "Thu thập log Wazuh, lab threat hunting, tương quan sự kiện và MITRE ATT&CK."
     },
     projects: {
       eyebrow: "Hạ tầng · SOC · Dự án thực hành",
@@ -202,7 +205,6 @@ export const translations = {
       archiveEyebrow: "Kho dự án",
       archiveTitle: "Các dự án khác",
       viewOverview: "Xem tổng quan",
-      pdfReport: "Báo cáo PDF ↗",
       imageAlt: "Sơ đồ minh họa cho dự án"
     },
     skills: {
@@ -219,18 +221,22 @@ export const translations = {
     about: {
       eyebrow: "Giới thiệu & Học vấn",
       title: "Định hướng học thuật và nghề nghiệp",
-      paragraphOne:
-        "Phạm Thanh Nhân là sinh viên chuyên ngành An ninh mạng tại HUFLIT, tập trung phát triển năng lực về mạng, quản trị hệ thống và vận hành an ninh thông tin.",
-      paragraphTwoStart:
-        "Định hướng nghề nghiệp chính là System / Network Administration. ",
-      paragraphTwoEnd:
-        "Security Operations / SOC là hướng phát triển bổ sung, dựa trên thực hành Threat Hunting và phân tích log.",
+      directionTitle: "Định hướng nghề nghiệp",
+      directionText:
+        "Quản trị Hệ thống và Mạng là định hướng chính, cùng với Hỗ trợ IT như hướng vào nghề liên quan. An ninh mạng bổ sung kiến thức giám sát, kiểm soát truy cập và vận hành an toàn.",
+      approachTitle: "Cách tiếp cận kỹ thuật",
+      approachOne: "Hiểu vấn đề trước khi thay đổi cấu hình.",
+      approachTwo: "Kiểm tra kết nối và trạng thái dịch vụ.",
+      approachThree: "Đọc log và xác định nguyên nhân khả dĩ.",
+      approachFour: "Tái hiện lỗi và kiểm thử cách khắc phục.",
+      approachFive: "Ghi chép thay đổi và kết quả kỹ thuật.",
       school: "Trường",
       faculty: "Khoa",
       major: "Chuyên ngành",
       schoolValue: "Đại học Ngoại ngữ - Tin học TP.HCM (HUFLIT)",
       facultyValue: "Công nghệ Thông tin",
-      majorValue: "An ninh mạng"
+      majorValue: "An ninh mạng",
+      graduation: "Dự kiến tốt nghiệp"
     },
     contact: {
       eyebrow: "Kết nối công việc",
@@ -239,7 +245,7 @@ export const translations = {
         "Sẵn sàng trao đổi về cơ hội thực tập / làm việc ở vị trí System & Network Admin hoặc SOC Analyst.",
       directTitle: "Thông tin liên hệ",
       directDescription:
-        "Phạm Thanh Nhân — MSSV: 23DH112416, Chuyên ngành An ninh mạng (HUFLIT). Bạn có thể liên hệ qua các kênh bên dưới.",
+        "Dùng email hoặc GitHub để trao đổi cơ hội thực tập và dự án kỹ thuật.",
       email: "Email",
       copyEmail: "Sao chép",
       copiedEmail: "Đã sao chép!",
@@ -254,20 +260,25 @@ export const translations = {
       affiliation: "HUFLIT • An ninh mạng",
       backToTop: "Lên đầu trang ↑"
     },
-    modal: {
-      close: "Đóng cửa sổ chi tiết",
-      period: "Thời gian",
-      objective: "Mục tiêu đề tài",
-      technologies: "Công nghệ triển khai",
-      steps: "Các bước thực hiện & nội dung được ghi nhận",
-      report: "Xem báo cáo PDF",
-      github: "Mã nguồn GitHub",
-      demo: "Xem Demo ↗",
-      course: "Môn học"
-    },
     runtime: {
       loadError:
         "Không thể tải đầy đủ giao diện. Hãy đảm bảo bạn đang truy cập qua máy chủ HTTP (ví dụ http://127.0.0.1:8080)."
+    },
+    caseStudy: {
+      back: "Quay lại dự án",
+      notFound: "Không tìm thấy dự án",
+      notFoundMessage: "Dự án này không khả dụng hoặc có thể đã bị gỡ.",
+      period: "Thời gian",
+      ownership: "Phạm vi đóng góp",
+      ownershipConfirmed: "Đóng góp cá nhân đã được xác nhận",
+      ownershipGroup: "Dự án hợp tác theo nhóm",
+      ownershipDocumented: "Công việc được ghi nhận trong tài liệu",
+      ownershipReview: "Cần xác nhận phạm vi đóng góp",
+      overview: "Tổng quan dự án",
+      technologies: "Công nghệ sử dụng",
+      implementation: "Triển khai",
+      github: "GitHub",
+      demo: "Xem bản demo"
     }
   }
 };
