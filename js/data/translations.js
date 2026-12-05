@@ -124,7 +124,8 @@ export const translations = {
     },
     footer: {
       affiliation: "HUFLIT Cybersecurity",
-      backToTop: "Back to top ↑"
+      backToTop: "↑",
+      backToTopLabel: "Back to top"
     },
     runtime: {
       loadError:
@@ -272,7 +273,8 @@ export const translations = {
     },
     footer: {
       affiliation: "HUFLIT • An ninh mạng",
-      backToTop: "Lên đầu trang ↑"
+      backToTop: "↑",
+      backToTopLabel: "Lên đầu trang"
     },
     runtime: {
       loadError:

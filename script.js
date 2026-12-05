@@ -4,7 +4,11 @@
 import { loadComponents } from "./js/modules/componentLoader.js";
 import { initI18n, t } from "./js/modules/language.js";
 import { initThemeToggle } from "./js/modules/theme.js";
-import { initMobileNav, initScrollSpy } from "./js/modules/navigation.js";
+import {
+  initBackToTop,
+  initMobileNav,
+  initScrollSpy
+} from "./js/modules/navigation.js";
 import { initProjectFilters, renderProjects } from "./js/modules/projects.js";
 import { initCopyEmail } from "./js/modules/contact.js";
 import { initScrollReveal, initFooterYear } from "./js/modules/reveal.js";
@@ -17,6 +21,7 @@ async function bootstrap() {
     initThemeToggle();
     initMobileNav();
     initScrollSpy();
+    initBackToTop();
     initProjectFilters();
     renderProjects("all");
     initCopyEmail();

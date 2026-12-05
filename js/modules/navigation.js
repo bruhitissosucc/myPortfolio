@@ -74,3 +74,15 @@ export function initScrollSpy() {
 
   sections.forEach((section) => observer.observe(section));
 }
+
+export function initBackToTop() {
+  const backToTop = document.querySelector(".footer__top");
+  if (!backToTop) return;
+
+  const updateVisibility = () => {
+    backToTop.classList.toggle("is-visible", window.scrollY > 320);
+  };
+
+  window.addEventListener("scroll", updateVisibility, { passive: true });
+  updateVisibility();
+}
