@@ -139,63 +139,6 @@ textarea {
   font-size: 0.9375rem;
 }
 
-.about-grid {
-  display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 2.5rem;
-  align-items: start;
-}
-
-.about-content p {
-  max-width: 62ch;
-  color: var(--text-secondary);
-}
-
-.about-content h3 {
-  margin: 1.5rem 0 0.45rem;
-  font-size: 1.05rem;
-}
-
-.about-principles {
-  display: grid;
-  gap: 0.55rem;
-  color: var(--text-secondary);
-  padding-left: 1.1rem;
-  list-style: disc;
-}
-
-.about-facts {
-  margin: 0;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background-color: var(--surface);
-}
-
-.about-facts div {
-  display: grid;
-  grid-template-columns: 0.35fr 0.65fr;
-  gap: 1rem;
-  padding: 1rem 1.25rem;
-  border-bottom: 1px solid var(--border);
-}
-
-.about-facts div:last-child {
-  border-bottom: none;
-}
-
-.about-facts dt {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--text-muted);
-  text-transform: uppercase;
-}
-
-.about-facts dd {
-  margin: 0;
-  font-size: 0.9375rem;
-  font-weight: 600;
-}
-
 /* Buttons & Icon Controls */
 .btn {
   display: inline-flex;

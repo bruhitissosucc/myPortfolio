@@ -82,13 +82,20 @@ export const translations = {
       title: "Academic and Career Direction",
       directionTitle: "Professional Direction",
       directionText:
-        "System and Network Administration is the primary career direction, with IT Support as a related entry-level path. Cybersecurity provides supporting knowledge for monitoring, access control, and secure operations.",
+        "System and Network Administration is my primary career direction. I am interested in deploying, operating, and troubleshooting IT infrastructure. IT Support is a practical entry point for gaining hands-on experience, while my cybersecurity background complements my understanding of system protection.",
       approachTitle: "Technical Working Approach",
-      approachOne: "Understand the issue before changing configuration.",
-      approachTwo: "Check connectivity and service status.",
-      approachThree: "Read logs and identify likely root causes.",
-      approachFour: "Reproduce errors and test fixes.",
-      approachFive: "Document technical changes and outcomes.",
+      approachOneTitle: "Analyze",
+      approachOneDescription:
+        "Identify the problem, its scope, and potential causes.",
+      approachTwoTitle: "Diagnose",
+      approachTwoDescription:
+        "Inspect connectivity, service status, and system logs.",
+      approachThreeTitle: "Resolve & Verify",
+      approachThreeDescription:
+        "Reproduce the issue, apply a solution, and verify the outcome.",
+      approachFourTitle: "Document",
+      approachFourDescription:
+        "Record changes, results, and relevant technical notes.",
       school: "University",
       faculty: "Faculty",
       major: "Major",
@@ -223,13 +230,20 @@ export const translations = {
       title: "Định hướng học thuật và nghề nghiệp",
       directionTitle: "Định hướng nghề nghiệp",
       directionText:
-        "Quản trị Hệ thống và Mạng là định hướng chính, cùng với Hỗ trợ IT như hướng vào nghề liên quan. An ninh mạng bổ sung kiến thức giám sát, kiểm soát truy cập và vận hành an toàn.",
+        "Quản trị Hệ thống và Mạng là định hướng nghề nghiệp chính. Tôi quan tâm đến việc triển khai, vận hành và xử lý sự cố hạ tầng IT. Hỗ trợ IT là bước khởi đầu để tích lũy kinh nghiệm thực tế, trong khi kiến thức An ninh mạng bổ trợ khả năng bảo vệ hệ thống.",
       approachTitle: "Cách tiếp cận kỹ thuật",
-      approachOne: "Hiểu vấn đề trước khi thay đổi cấu hình.",
-      approachTwo: "Kiểm tra kết nối và trạng thái dịch vụ.",
-      approachThree: "Đọc log và xác định nguyên nhân khả dĩ.",
-      approachFour: "Tái hiện lỗi và kiểm thử cách khắc phục.",
-      approachFive: "Ghi chép thay đổi và kết quả kỹ thuật.",
+      approachOneTitle: "Phân tích vấn đề",
+      approachOneDescription:
+        "Xác định vấn đề, phạm vi ảnh hưởng và nguyên nhân có thể xảy ra.",
+      approachTwoTitle: "Chẩn đoán",
+      approachTwoDescription:
+        "Kiểm tra kết nối, trạng thái dịch vụ và log hệ thống.",
+      approachThreeTitle: "Khắc phục và xác minh",
+      approachThreeDescription:
+        "Tái hiện lỗi, thử giải pháp và kiểm tra kết quả.",
+      approachFourTitle: "Tài liệu hóa",
+      approachFourDescription:
+        "Ghi lại thay đổi, kết quả và những điểm cần lưu ý.",
       school: "Trường",
       faculty: "Khoa",
       major: "Chuyên ngành",
