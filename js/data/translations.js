@@ -1,7 +1,7 @@
 export const translations = {
   en: {
     metadata: {
-      title: "PHAM THANH NHAN | IT Portfolio",
+      title: "PHAM THANH NHAN | Portfolio",
       description:
         "Portfolio of Thanh Nhan Pham (HUFLIT Cybersecurity), focused on System and Network Administration with a secondary interest in Security Operations and SOC."
     },
@@ -150,7 +150,7 @@ export const translations = {
   },
   vi: {
     metadata: {
-      title: "PHAM THANH NHAN | Hồ sơ năng lực IT",
+      title: "PHAM THANH NHAN | Portfolio",
       description:
         "Portfolio của Phạm Thanh Nhân (An ninh mạng HUFLIT), định hướng Quản trị Hệ thống và Mạng, đồng thời quan tâm đến Vận hành An ninh và SOC."
     },
